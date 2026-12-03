@@ -1,5 +1,5 @@
 import { faq, services } from "@/lib/content";
-import { site } from "@/lib/site";
+import { site, baseUrl } from "@/lib/site";
 import { Hero } from "@/components/hero";
 import { Urgency } from "@/components/urgency";
 import { Services } from "@/components/services";
@@ -15,9 +15,9 @@ const jsonLd = {
   "@graph": [
     {
       "@type": ["AccountingService", "ProfessionalService"],
-      "@id": `${site.url}/#organizacao`,
+      "@id": `${baseUrl}/#organizacao`,
       name: site.name,
-      url: site.url,
+      url: baseUrl,
       description: site.description,
       telephone: `+${site.whatsapp}`,
       areaServed: { "@type": "Country", name: "Brasil" },
@@ -55,15 +55,15 @@ const jsonLd = {
     },
     {
       "@type": "WebSite",
-      "@id": `${site.url}/#site`,
-      url: site.url,
+      "@id": `${baseUrl}/#site`,
+      url: baseUrl,
       name: site.name,
       inLanguage: "pt-BR",
-      publisher: { "@id": `${site.url}/#organizacao` },
+      publisher: { "@id": `${baseUrl}/#organizacao` },
     },
     {
       "@type": "FAQPage",
-      "@id": `${site.url}/#faq`,
+      "@id": `${baseUrl}/#faq`,
       mainEntity: faq.map((item) => ({
         "@type": "Question",
         name: item.question,
