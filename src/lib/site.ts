@@ -75,12 +75,14 @@ export function waLink(message: string = site.whatsappMessage): string {
 /**
  * URL base para canonical, og:url, og:image, sitemap e dados estruturados.
  * Enquanto o domínio próprio não está apontado no DNS, usa o domínio de
- * produção do projeto na Vercel (fornecido pela própria plataforma) — sem
- * isso, o og:image apontaria para um host morto e o compartilhamento fica
- * sem imagem. Quando o domínio entrar no ar, definir NEXT_PUBLIC_SITE_URL
- * (ou remover esta cadeia) faz tudo voltar a apontar para site.url.
+ * produção do projeto na Vercel (fornecido pela própria plataforma, só o
+ * hostname, sem protocolo) — sem isso, o og:image apontaria para um host
+ * morto e o compartilhamento fica sem imagem. Quando o domínio entrar no
+ * ar, definir NEXT_PUBLIC_SITE_URL (com protocolo) faz tudo voltar a
+ * apontar para site.url.
  */
 export const baseUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
-  process.env.VERCEL_PROJECT_PRODUCTION_URL ??
-  site.url;
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : site.url);
